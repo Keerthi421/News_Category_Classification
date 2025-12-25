@@ -15,8 +15,20 @@ with open('vectorizer.pkl', 'rb') as f:
 with open('label_encoder.pkl', 'rb') as f:
     label_encoder = pickle.load(f)
 
-# Preprocessing function
-def preprocess_text(text):
+# Download NLTK data if not present
+try:
+    import nltk
+    nltk.data.find('tokenizers/punkt')
+except LookupError:
+    nltk.download('punkt')
+try:
+    nltk.data.find('corpora/stopwords')
+except LookupError:
+    nltk.download('stopwords')
+try:
+    nltk.data.find('corpora/wordnet')
+except LookupError:
+    nltk.download('wordnet')
     text = text.lower()
     text = re.sub(r'[^\w\s]', '', text)
     words = text.split()
